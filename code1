@@ -1,0 +1,32 @@
+import streamlit as st
+
+options = ('Email', 'dien thoai ban', ' dien thoai di dong')
+
+options = st.selectbox('chon phuong thuc lien lac? ', options)
+
+st.write('ban da chon: ', options)
+
+agree  = st.checkbox('I agree')
+
+if agree:
+    st.write('Great')
+age = st.slider('How old are you? ', 0,130, 25)
+st.write("I'm", age, 'years old ')
+
+text_contents = 'this is some text'
+st.download_button('tai xuong', text_contents)
+with st.form('Order drinks'):
+    drinks = ('original bubble milk tea', 'match milk tea', ' fruit milk tea')
+    option_drink = st.selectbox('what do you want to drink', drinks)
+    sugars = ('white sugar', 'brown sugar', ' no sugar')
+    option_sugar = st.selectbox('do you like to add different type of sugar', sugars)
+    jellys = ('thach rau cau', 'thach nha dam', ' khong them')
+    option_jelly = st.selectbox('do you like to add jelly in your drinks? ', jellys)
+    nums = st.slider('so luong ban muon dat: ', 0,10,0)
+    bill = {'loai do uong:': option_drink, 'loai duong: ': 
+    option_sugar, 'loai thach: ': option_jelly, 'so luong: ': nums}
+    submitted = st.form_submit_button("Xac nhan")
+    if submitted:
+        st.write('ban da chon: ')
+        for x, y in bill.items():
+            st.write(x,y)
